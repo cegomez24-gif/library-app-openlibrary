@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<!-- Declaración del tipo de documento HTML5 -->
+<html lang="es">
+<!-- Etiqueta raíz del documento HTML, con idioma español -->
+<head>
+    <!-- Metadatos del documento -->
+    <meta charset="UTF-8">
+    <!-- Establece la codificación de caracteres como UTF-8 -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <!-- Asegura la compatibilidad con Internet Explorer -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Configura la ventana gráfica para responsividad -->
+    <title>Libros - Open Library API</title>
+    <!-- Título de la página que se muestra en la pestaña del navegador -->
+</head>
+<body>
+    <!-- Contenido principal de la página -->
+    <h1>Consulta de Libros - Open Library</h1>
+    <!-- Encabezado principal de la página -->
+
+    <!-- Campo de entrada para el título del libro -->
+    <input type="text" id="titulo" placeholder="Ej: Don Quijote de la Mancha" style="width: 300px; padding: 8px;">
+    <!-- Botón para iniciar la consulta -->
+    <button id="consultar" style="padding: 8px 16px;">Consultar</button>
+
+    <!-- Encabezado para la sección de resultados -->
+    <h3>Resultado (JSON):</h3>
+    <!-- Elemento preformateado para mostrar el resultado en formato JSON -->
+    <pre id="resultado" style="background-color: #f5f5f5; padding: 10px; border: 1px solid #ccc; min-height: 100px;"></pre>
+
+    <!-- Párrafo para mostrar mensajes de error -->
+    <p id="error" style="color: red; min-height: 25px;"></p>
+
+    <!-- Script JavaScript de tipo módulo -->
+    <script type="module">
+        // Importar la función consultarLibro desde librerias.js
+        import { consultarLibro } from './librerias/librerias.js';
+
+        // Función para mostrar el resultado en el elemento pre
+        function mostrarResultado(texto) {
+            // Obtener el elemento pre por su ID
+            const resultado = document.getElementById('resultado');
+            // Si el elemento existe, establecer su contenido de texto
+            if (resultado) resultado.textContent = texto;
+        }
+
+        // Función para mostrar un mensaje de error
+        function mostrarError(texto) {
+            // Obtener el elemento de error por su ID
+            const error = document.getElementById('error');
+            // Si el elemento existe, establecer su contenido de texto
+            if (error) error.textContent = texto;
+        }
+
+        // Obtener el botón de consulta por su ID
+        const consultarBtn = document.getElementById('consultar');
+        // Si el botón existe, agregar un evento de click
+        if (consultarBtn) {
+            consultarBtn.addEventListener('click', async () => {
+                // Obtener el campo de entrada del título
+                const tituloInput = document.getElementById('titulo');
+                // Obtener el valor del campo de entrada, o una cadena vacía si no existe
+                const titulo = tituloInput ? tituloInput.value : '';
+                // Llamar a la función consultarLibro con el título, mostrarResultado y mostrarError
+                await consultarLibro(titulo, mostrarResultado, mostrarError);
+            });
+        }
+    </script>
+</body>
+</html>
